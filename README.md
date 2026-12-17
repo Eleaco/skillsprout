@@ -1,4 +1,4 @@
-# WonderWise Learning
+# Skillsprout
 
 A static K–12 learning-site prototype with six subjects, 30 curriculum units, grade-banded quests, and sample leaderboard/profile pages.
 
@@ -8,6 +8,6 @@ A static K–12 learning-site prototype with six subjects, 30 curriculum units, 
 - `wonderwise-challenges.html` — timed quest prototype
 - `wonderwise-leaderboard.html` — sample grade-band rankings
 - `wonderwise-profile.html` — sample learner profile
-- `wonderwise-about.html` — about WonderWise Learning
+- `wonderwise-about.html` — about Skillsprout
 
 The site is built with plain HTML, CSS, and JavaScript. Profiles, rankings, and billing are preview-only and are not connected to live accounts or payment processing.
