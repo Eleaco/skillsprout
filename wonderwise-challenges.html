@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenges — WonderWise Learning</title>
+  <meta name="description" content="Take timed, grade-banded K–12 learning quests in math, science, reading, English, history, and word study with WonderWise Learning.">
+  <link rel="canonical" href="https://eleaco.github.io/skillsprout/wonderwise-challenges.html">
+  <link rel="stylesheet" href="wonderwise-pages.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="WonderWise Learning home"><img src="wonderwise-logo.svg" alt="WonderWise Learning"></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="wonderwise-leaderboard.html">Leaderboard</a><a href="wonderwise-challenges.html" aria-current="page">Challenges</a><a href="wonderwise-profile.html">My profile</a><a href="wonderwise-about.html">About</a><a class="button" href="index.html#pricing">Try free</a>
+    </nav>
+    <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel">
+      <a href="index.html">Home</a><a href="wonderwise-leaderboard.html">Leaderboard</a><a href="wonderwise-challenges.html">Challenges</a><a href="wonderwise-profile.html">My profile</a><a href="wonderwise-about.html">About</a><a href="index.html#pricing">Pricing &amp; free trial</a>
+    </div></details>
+  </header>
+  <main class="page-main wrap">
+    <section class="page-hero">
+      <div class="eyebrow">Your next WonderWise Learning adventure</div>
+      <h1>Challenges</h1>
+      <p>Choose a mini quest, give it a try, and mark it complete when you’re done.</p>
+      <span class="note">Start a quest, do the activity, and finish before time runs out. If time expires, retry. Preview progress resets when you leave this page.</span>
+    </section>
+    <div class="filters" role="group" aria-label="Filter challenges">
+      <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All <span id="all-count"></span></button>
+      <button class="filter-button" type="button" data-filter="available" aria-pressed="false">Ready to try <span id="available-count"></span></button>
+      <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed <span id="completed-count"></span></button>
+    </div>
+    <div class="challenge-grid" id="challenge-list">
+      <article class="panel challenge-card" data-status="available" data-state="ready" data-seconds="180">
+        <div class="challenge-meta"><span>Math · Grades 3–5</span><span>+15 stars</span></div>
+        <h3>Fraction finder</h3><p>Draw two different ways to show one half of the same shape.</p>
+        <div class="quest-timer">
+          <div class="timer-top"><span class="timer-label">Time limit</span><output class="timer-value">3:00</output></div>
+          <div class="timer-track" role="progressbar" aria-label="Quest time remaining" aria-valuemin="0" aria-valuemax="180" aria-valuenow="180"><div class="timer-fill"></div></div>
+          <p class="quest-status" aria-live="polite">Ready when you are.</p>
+        </div>
+        <button class="secondary-button quest-action" type="button">Start quest</button>
+      </article>
+      <article class="panel challenge-card" data-status="available" data-state="ready" data-seconds="180">
+        <div class="challenge-meta"><span>Science · Grades 6–8</span><span>+20 stars</span></div>
+        <h3>Fair-test designer</h3><p>Choose one variable to test with a paper airplane and decide what to measure.</p>
+        <div class="quest-timer">
+          <div class="timer-top"><span class="timer-label">Time limit</span><output class="timer-value">3:00</output></div>
+          <div class="timer-track" role="progressbar" aria-label="Quest time remaining" aria-valuemin="0" aria-valuemax="180" aria-valuenow="180"><div class="timer-fill"></div></div>
+          <p class="quest-status" aria-live="polite">Ready when you are.</p>
+        </div>
+        <button class="secondary-button quest-action" type="button">Start quest</button>
+      </article>
+      <article class="panel challenge-card" data-status="available" data-state="ready" data-seconds="150">
+        <div class="challenge-meta"><span>Reading · Grades 6–8</span><span>+20 stars</span></div>
+        <h3>Evidence detective</h3><p>Find a claim in an article and identify the evidence used to support it.</p>
+        <div class="quest-timer">
+          <div class="timer-top"><span class="timer-label">Time limit</span><output class="timer-value">2:30</output></div>
+          <div class="timer-track" role="progressbar" aria-label="Quest time remaining" aria-valuemin="0" aria-valuemax="150" aria-valuenow="150"><div class="timer-fill"></div></div>
+          <p class="quest-status" aria-live="polite">Ready when you are.</p>
+        </div>
+        <button class="secondary-button quest-action" type="button">Start quest</button>
+      </article>
+      <article class="panel challenge-card" data-status="available" data-state="ready" data-seconds="240">
+        <div class="challenge-meta"><span>English · Grades 9–12</span><span>+25 stars</span></div>
+        <h3>Make your case</h3><p>Write a short claim and support it with two strong reasons.</p>
+        <div class="quest-timer">
+          <div class="timer-top"><span class="timer-label">Time limit</span><output class="timer-value">4:00</output></div>
+          <div class="timer-track" role="progressbar" aria-label="Quest time remaining" aria-valuemin="0" aria-valuemax="240" aria-valuenow="240"><div class="timer-fill"></div></div>
+          <p class="quest-status" aria-live="polite">Ready when you are.</p>
+        </div>
+        <button class="secondary-button quest-action" type="button">Start quest</button>
+      </article>
+      <article class="panel challenge-card" data-status="available" data-state="ready" data-seconds="60">
+        <div class="challenge-meta"><span>Word Study · Grades K–2</span><span>+10 stars</span></div>
+        <h3>Rhyme time</h3><p>Find three words that rhyme with a word from your favorite story.</p>
+        <div class="quest-timer">
+          <div class="timer-top"><span class="timer-label">Time limit</span><output class="timer-value">1:00</output></div>
+          <div class="timer-track" role="progressbar" aria-label="Quest time remaining" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60"><div class="timer-fill"></div></div>
+          <p class="quest-status" aria-live="polite">Ready when you are.</p>
+        </div>
+        <button class="secondary-button quest-action" type="button">Start quest</button>
+      </article>
+      <article class="panel challenge-card" data-status="available" data-state="ready" data-seconds="180">
+        <div class="challenge-meta"><span>History · Grades 9–12</span><span>+25 stars</span></div>
+        <h3>Source sleuth</h3><p>Compare two accounts of an event. What does each source help you understand?</p>
+        <div class="quest-timer">
+          <div class="timer-top"><span class="timer-label">Time limit</span><output class="timer-value">3:00</output></div>
+          <div class="timer-track" role="progressbar" aria-label="Quest time remaining" aria-valuemin="0" aria-valuemax="180" aria-valuenow="180"><div class="timer-fill"></div></div>
+          <p class="quest-status" aria-live="polite">Ready when you are.</p>
+        </div>
+        <button class="secondary-button quest-action" type="button">Start quest</button>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>© 2026 WonderWise Learning</span><div class="footer-links"><a href="wonderwise-leaderboard.html">Leaderboard</a><a href="wonderwise-profile.html">My profile</a></div></div></footer>
+  <script>
+    const cards = [...document.querySelectorAll(".challenge-card")];
+    const filters = [...document.querySelectorAll("[data-filter]")];
+    const activeTimers = new Map();
+    const counts = {
+      all: document.querySelector("#all-count"),
+      available: document.querySelector("#available-count"),
+      completed: document.querySelector("#completed-count")
+    };
+    function updateChallenges(filter = document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter) {
+      const completed = cards.filter(card => card.dataset.status === "completed").length;
+      counts.all.textContent = `(${cards.length})`;
+      counts.available.textContent = `(${cards.length - completed})`;
+      counts.completed.textContent = `(${completed})`;
+      cards.forEach(card => { card.hidden = filter !== "all" && card.dataset.status !== filter; });
+    }
+    function formatTime(seconds) {
+      return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    }
+    function startQuest(card) {
+      const oldTimer = activeTimers.get(card);
+      if (oldTimer) window.clearInterval(oldTimer);
+
+      const duration = Number(card.dataset.seconds);
+      let remaining = duration;
+      const button = card.querySelector(".quest-action");
+      const timerValue = card.querySelector(".timer-value");
+      const timerBar = card.querySelector('[role="progressbar"]');
+      const timerFill = card.querySelector(".timer-fill");
+      const status = card.querySelector(".quest-status");
+      card.dataset.state = "active";
+      timerValue.textContent = formatTime(duration);
+      timerBar.setAttribute("aria-valuenow", String(duration));
+      timerFill.style.width = "100%";
+      button.textContent = "Complete quest";
+      status.textContent = "Quest underway—finish before time runs out!";
+
+      const tick = () => {
+        remaining -= 1;
+        timerValue.textContent = formatTime(Math.max(remaining, 0));
+        timerBar.setAttribute("aria-valuenow", String(Math.max(remaining, 0)));
+        timerFill.style.width = `${Math.max(remaining, 0) / duration * 100}%`;
+        if (remaining <= 0) {
+          window.clearInterval(activeTimers.get(card));
+          activeTimers.delete(card);
+          card.dataset.state = "failed";
+          status.textContent = "Time's up! This quest didn't count—try again.";
+          button.textContent = "Retry quest";
+        }
+      };
+      activeTimers.set(card, window.setInterval(tick, 1000));
+    }
+    filters.forEach(button => button.addEventListener("click", () => {
+      filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+      updateChallenges(button.dataset.filter);
+    }));
+    cards.forEach(card => {
+      const button = card.querySelector(".quest-action");
+      button.addEventListener("click", () => {
+        if (card.dataset.state !== "active") {
+          startQuest(card);
+          return;
+        }
+        window.clearInterval(activeTimers.get(card));
+        activeTimers.delete(card);
+        card.dataset.state = "completed";
+        card.dataset.status = "completed";
+        card.querySelector(".quest-status").textContent = "Quest complete! Great work.";
+        button.textContent = "Completed ✓";
+        button.disabled = true;
+        updateChallenges();
+      });
+    });
+    updateChallenges();
+  </script>
+</body>
+</html>

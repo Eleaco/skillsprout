@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leaderboard — WonderWise Learning</title>
+  <meta name="description" content="Explore the WonderWise Learning leaderboard preview and see sample K–12 learner rankings by grade band.">
+  <link rel="canonical" href="https://eleaco.github.io/skillsprout/wonderwise-leaderboard.html">
+  <link rel="stylesheet" href="wonderwise-pages.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="WonderWise Learning home"><img src="wonderwise-logo.svg" alt="WonderWise Learning"></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="wonderwise-leaderboard.html" aria-current="page">Leaderboard</a><a href="wonderwise-challenges.html">Challenges</a><a href="wonderwise-profile.html">My profile</a><a href="wonderwise-about.html">About</a><a class="button" href="index.html#pricing">Try free</a>
+    </nav>
+    <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel">
+      <a href="index.html">Home</a><a href="wonderwise-leaderboard.html">Leaderboard</a><a href="wonderwise-challenges.html">Challenges</a><a href="wonderwise-profile.html">My profile</a><a href="wonderwise-about.html">About</a><a href="index.html#pricing">Pricing &amp; free trial</a>
+    </div></details>
+  </header>
+  <main class="page-main wrap">
+    <section class="page-hero">
+      <div class="eyebrow">Celebrate the effort</div>
+      <h1>WonderWise Learning leaderboard</h1>
+      <p>Cheer on curious learners and see how many stars the community has earned this week.</p>
+      <span class="note">Preview board — these are sample learners and scores.</span>
+    </section>
+    <section aria-label="Leaderboard grade band">
+      <label for="leaderboard-grade"><strong>Grade band</strong></label>
+      <select id="leaderboard-grade" class="filter-button" style="margin-left:8px">
+        <option value="k-2">Kindergarten–Grade 2</option><option value="3-5">Grades 3–5</option><option value="6-8" selected>Grades 6–8</option><option value="9-12">Grades 9–12</option>
+      </select>
+    </section>
+    <div class="stat-grid" aria-label="Leaderboard highlights">
+      <div class="stat"><strong id="board-week">This week</strong><span>Fresh stars, every Monday</span></div>
+      <div class="stat"><strong>6</strong><span>Subjects to explore</span></div>
+      <div class="stat"><strong>30</strong><span>Curriculum units</span></div>
+    </div>
+    <section class="panel leaderboard" aria-label="Weekly learner rankings">
+      <div class="board-head"><span>Rank</span><span>Learner</span><span class="stars">Stars</span></div>
+      <div id="board-rows"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>© 2026 WonderWise Learning · Sample leaderboard preview</span><div class="footer-links"><a href="wonderwise-about.html">About</a><a href="index.html#pricing">Pricing</a></div></div></footer>
+  <script>
+    const gradeSelect = document.querySelector("#leaderboard-grade");
+    const boardRows = document.querySelector("#board-rows");
+    const rankings = {
+      "k-2": [["Sunny", 120], ["River", 95], ["Clover", 80], ["Pip", 65], ["Robin", 50]],
+      "3-5": [["Sage", 180], ["Milo", 155], ["Ari", 130], ["Nova", 105], ["Kai", 90]],
+      "6-8": [["Alex", 240], ["Taylor", 210], ["Morgan", 185], ["Jordan", 160], ["Casey", 135]],
+      "9-12": [["Quinn", 310], ["Sam", 275], ["Jamie", 240], ["Riley", 215], ["Drew", 190]]
+    };
+    function renderLeaderboard() {
+      boardRows.replaceChildren(...rankings[gradeSelect.value].map(([name, stars], index) => {
+        const row = document.createElement("div");
+        row.className = "board-row";
+        const rank = document.createElement("span");
+        rank.className = "rank";
+        rank.textContent = `#${index + 1}`;
+        const learner = document.createElement("strong");
+        learner.textContent = name;
+        const score = document.createElement("span");
+        score.className = "stars";
+        score.textContent = `${stars} ✦`;
+        row.append(rank, learner, score);
+        return row;
+      }));
+    }
+    gradeSelect.addEventListener("change", renderLeaderboard);
+    renderLeaderboard();
+  </script>
+</body>
+</html>

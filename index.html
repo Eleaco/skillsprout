@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <title>WonderWise Learning — K–12 learning quests and subjects</title>
+  <meta name="description" content="Explore K–12 math, science, reading, history, English, and word study with WonderWise Learning. Try grade-based learning quests and track your progress.">
+  <meta property="og:title" content="WonderWise Learning — K–12 learning quests">
+  <meta property="og:description" content="Learn something new every day with K–12 subjects, units, and timed quests.">
+  <meta property="og:site_name" content="WonderWise Learning">
+  <link rel="canonical" href="https://eleaco.github.io/skillsprout/index.html">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17324d;
+      --muted: #617386;
+      --paper: #fffaf0;
+      --teal: #52b8a7;
+      --yellow: #f4b942;
+      --coral: #f07859;
+      --blue: #6584d8;
+      --line: #eae5d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(23, 50, 77, .08);
+    }
+    .brand img { display: block; width: 194px; height: auto; }
+    nav { display: flex; align-items: center; gap: 21px; font-size: 13px; font-weight: 700; }
+    nav a:not(.button):hover { color: #298d7c; }
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu summary { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font-size: 13px; font-weight: 750; list-style: none; }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu-panel { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; display: grid; width: 210px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(23,50,77,.12); }
+    .mobile-menu-panel a { padding: 11px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .mobile-menu-panel a:hover { background: #e7f7f0; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 22px;
+      background: var(--ink);
+      color: white;
+      font-weight: 750;
+      box-shadow: 0 5px 0 #10263a;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .button:hover { transform: translateY(2px); box-shadow: 0 3px 0 #10263a; }
+    .button.light { background: white; color: var(--ink); box-shadow: 0 5px 0 #e7dfd0; }
+    .hero {
+      min-height: 490px;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      align-items: center;
+      gap: 32px;
+      padding: 42px 0 54px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #2e8b7c;
+      background: #e4f5ef;
+      border-radius: 30px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .eyebrow span { font-size: 16px; }
+    h1 {
+      max-width: 580px;
+      margin: 22px 0 16px;
+      font-size: clamp(46px, 5.3vw, 70px);
+      line-height: .99;
+      letter-spacing: -3.4px;
+      font-weight: 850;
+    }
+    h1 em { color: #e77a5b; font-style: normal; }
+    .intro {
+      max-width: 485px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+    .actions { display: flex; align-items: center; gap: 20px; margin-top: 27px; }
+    .text-link { font-size: 14px; font-weight: 750; }
+    .text-link span { padding-left: 5px; color: #e77a5b; }
+    .trust { display: flex; align-items: center; gap: 11px; margin-top: 29px; color: var(--muted); font-size: 12px; }
+    .avatars { display: flex; padding-left: 4px; }
+    .avatar {
+      width: 28px; height: 28px; margin-left: -4px; border: 2px solid var(--paper);
+      border-radius: 50%; display: grid; place-items: center; font-size: 14px;
+    }
+    .avatar:nth-child(1) { background: #f7c7a6; }
+    .avatar:nth-child(2) { background: #bce6d8; }
+    .avatar:nth-child(3) { background: #d2d8fa; }
+    .trust strong { color: var(--ink); }
+    .art {
+      position: relative;
+      min-height: 365px;
+      display: grid;
+      place-items: center;
+      border-radius: 42% 58% 48% 52% / 49% 42% 58% 51%;
+      background: #f7edd6;
+      overflow: hidden;
+    }
+    .sun { position: absolute; width: 82px; height: 82px; right: 15%; top: 10%; border-radius: 50%; background: #f4b942; }
+    .spark { position: absolute; color: #e77a5b; font-size: 31px; }
+    .spark.one { left: 13%; top: 22%; }
+    .spark.two { right: 14%; bottom: 20%; color: #6584d8; font-size: 25px; }
+    .orbit { position: absolute; width: 330px; height: 245px; border: 1.5px dashed rgba(23,50,77,.18); border-radius: 50%; transform: rotate(-12deg); }
+    .apple { position: absolute; z-index: 2; top: 8%; left: calc(50% - 25px); font-size: 50px; transform: rotate(-12deg); filter: drop-shadow(0 4px 2px rgba(23,50,77,.14)); }
+    .book-stack { position: relative; z-index: 1; width: 290px; height: 235px; transform: rotate(-3deg); }
+    .book {
+      position: absolute; height: 53px; width: 246px; left: 22px;
+      border: 3px solid var(--ink); border-radius: 8px 13px 13px 8px;
+      box-shadow: 0 7px 0 rgba(23,50,77,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 850; letter-spacing: 1.8px;
+    }
+    .book::before {
+      content: ""; position: absolute; left: 13px; top: 0; height: 100%; width: 9px;
+      background: rgba(255,255,255,.55); border-right: 2px solid rgba(23,50,77,.18);
+    }
+    .book.math { top: 25px; left: 27px; background: #8398e5; }
+    .book.science { top: 77px; left: 12px; background: #76cbbb; }
+    .book.reading { top: 129px; left: 27px; background: #f58b68; }
+    .book.history { top: 181px; left: 12px; background: #f5c858; }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between;
+      margin: 0 0 21px;
+    }
+    h2 { margin: 0; font-size: 27px; letter-spacing: -.8px; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .all-subjects { font-size: 13px; font-weight: 750; color: #298d7c; }
+    .subjects { padding: 5px 0 70px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .card {
+      position: relative; min-height: 145px; padding: 19px;
+      border: 1px solid var(--line); border-radius: 18px; background: #fff;
+      box-shadow: 0 3px 0 rgba(23,50,77,.035);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(23,50,77,.08); }
+    .subject-icon {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 12px; font-size: 21px;
+    }
+    .math-bg { background: #edf0ff; } .science-bg { background: #e6f7f1; }
+    .reading-bg { background: #fff0e9; } .history-bg { background: #fff6dd; }
+    .english-bg { background: #edf7ff; } .wordstudy-bg { background: #f5edff; }
+    .card h3 { margin: 13px 0 4px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .card .arrow { position: absolute; right: 17px; top: 22px; color: #a4b0ba; font-size: 18px; }
+    .units { padding: 0 0 72px; }
+    .units-heading { margin-bottom: 20px; }
+    .units-heading h2 { margin-top: 6px; }
+    .units-heading p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .units-kicker { color: #298d7c; font-size: 11px; font-weight: 850; letter-spacing: 1.5px; text-transform: uppercase; }
+    .unit-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .unit-group { align-self: start; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .unit-group summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px; cursor: pointer; font-size: 16px; font-weight: 800; list-style: none; }
+    .unit-group summary::-webkit-details-marker { display: none; }
+    .unit-group summary::after { content: "+"; color: #298d7c; font-size: 21px; font-weight: 500; }
+    .unit-group[open] summary { border-bottom: 1px solid var(--line); }
+    .unit-group[open] summary::after { content: "−"; }
+    .unit-count { margin-left: auto; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .unit-list { margin: 0; padding: 4px 19px 10px; list-style: none; }
+    .unit-item { display: grid; grid-template-columns: 28px 1fr; gap: 11px; padding: 12px 0; border-bottom: 1px solid #f0eee8; }
+    .unit-item:last-child { border-bottom: 0; }
+    .unit-number { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #e7f7f0; color: #267966; font-size: 11px; font-weight: 850; }
+    .unit-item h3 { margin: 1px 0 3px; font-size: 13px; }
+    .unit-item p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .quests { padding: 0 0 72px; }
+    .quest-panel { padding: 28px; border-radius: 25px; background: var(--ink); color: white; }
+    .quest-top { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+    .quest-kicker { color: #f4c95c; font-size: 11px; font-weight: 850; letter-spacing: 1.8px; text-transform: uppercase; }
+    .quest-top h2 { margin-top: 7px; color: white; }
+    .quest-top p { margin: 6px 0 0; color: #c4d2de; font-size: 13px; }
+    .quest-controls { display: grid; gap: 11px; min-width: 245px; }
+    .grade-label { display: grid; gap: 6px; color: #d3deea; font-size: 11px; font-weight: 750; }
+    .grade-select { width: 100%; padding: 10px 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; font-weight: 750; }
+    .quest-progress { color: #d3deea; font-size: 12px; }
+    .quest-progress strong { display: block; margin-bottom: 8px; color: white; font-size: 14px; }
+    .progress-track { height: 7px; overflow: hidden; border-radius: 10px; background: rgba(255,255,255,.2); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--yellow); transition: width .25s ease; }
+    .quest-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .quest-card { padding: 18px; border-radius: 16px; background: #fff; color: var(--ink); }
+    .quest-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .quest-subject { color: #478b7d; font-size: 10px; font-weight: 850; letter-spacing: 1.2px; text-transform: uppercase; }
+    .quest-points { border-radius: 20px; padding: 5px 8px; background: #fff4d8; color: #805a06; font-size: 10px; font-weight: 800; }
+    .quest-card h3 { margin: 13px 0 6px; font-size: 16px; }
+    .quest-card p { min-height: 36px; margin: 0 0 15px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .quest-button { width: 100%; min-height: 39px; border: 1px solid #dce4e8; border-radius: 10px; background: white; color: var(--ink); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .quest-button:hover { border-color: var(--teal); background: #f1fbf7; }
+    .quest-button[aria-pressed="true"] { border-color: #b6e4d6; background: #e7f7f0; color: #267966; }
+    .pricing { padding: 0 0 76px; }
+    .pricing-card { width: min(100%, 700px); margin: 0 auto; padding: 32px; border: 1px solid var(--line); border-radius: 24px; background: white; text-align: center; box-shadow: 0 8px 26px rgba(23,50,77,.06); }
+    .pricing-kicker { color: #298d7c; font-size: 11px; font-weight: 850; letter-spacing: 1.6px; text-transform: uppercase; }
+    .pricing-card h2 { margin: 10px 0 8px; }
+    .pricing-intro { max-width: 470px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .price { margin: 22px 0 3px; font-size: 48px; font-weight: 850; letter-spacing: -2px; }
+    .price small { color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+    .billing-note { margin: 0; color: var(--muted); font-size: 12px; }
+    .pricing-features { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin: 22px 0; padding: 0; list-style: none; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .pricing-features li::before { content: "✓"; margin-right: 6px; color: #298d7c; }
+    .pricing-button { min-width: 230px; }
+    .trial-terms { max-width: 480px; margin: 14px auto 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 12px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, 560px); }
+      header { height: 72px; }
+      .brand img { width: 158px; }
+      nav { gap: 13px; font-size: 12px; }
+      nav > a:not(.button) { display: none; }
+      nav .button { padding: 11px 16px; }
+      nav .mobile-menu { display: block; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding: 44px 0 38px; }
+      .hero-copy { text-align: center; }
+      h1, .intro { margin-left: auto; margin-right: auto; }
+      h1 { font-size: clamp(44px, 12vw, 62px); letter-spacing: -2.5px; }
+      .actions, .trust { justify-content: center; }
+      .intro { font-size: 16px; }
+      .art { min-height: 300px; }
+      .book-stack { transform: scale(.88) rotate(-3deg); }
+      .section-heading { align-items: start; gap: 15px; }
+      .section-heading p { max-width: 225px; line-height: 1.5; }
+      .all-subjects { white-space: nowrap; padding-top: 8px; }
+      .cards { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+      .card { min-height: 135px; padding: 15px; }
+      .unit-groups { grid-template-columns: 1fr; }
+      .unit-group summary { padding: 15px; }
+      .unit-list { padding-right: 15px; padding-left: 15px; }
+      .quest-panel { padding: 22px 16px; }
+      .quest-top { flex-direction: column; }
+      .quest-controls { width: 100%; min-width: 0; }
+      .quest-cards { grid-template-columns: 1fr; }
+      .quest-card p { min-height: 0; }
+      .pricing-card { padding: 25px 18px; }
+      .pricing-features { flex-direction: column; align-items: center; gap: 10px; }
+      footer .wrap { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .actions { flex-direction: column; gap: 14px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .card h3 { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html" aria-label="WonderWise Learning home">
+      <img src="wonderwise-logo.svg" alt="WonderWise Learning — Learn something new every day">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="wonderwise-leaderboard.html">Leaderboard</a>
+      <a href="wonderwise-challenges.html">Challenges</a>
+      <a href="wonderwise-profile.html">My profile</a>
+      <a href="wonderwise-about.html">About</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#pricing">Pricing</a>
+      <a class="button" href="#pricing">Try free</a>
+      <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel">
+        <a href="index.html">Home</a><a href="wonderwise-leaderboard.html">Leaderboard</a><a href="wonderwise-challenges.html">Challenges</a><a href="wonderwise-profile.html">My profile</a><a href="wonderwise-about.html">About</a><a href="#subjects">Subjects</a><a href="#pricing">Pricing &amp; free trial</a>
+      </div></details>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="how-it-works">
+      <div class="hero-copy">
+        <div class="eyebrow"><span aria-hidden="true">✦</span> Big learning starts here</div>
+        <h1>Curious minds<br>grow <em>brighter.</em></h1>
+        <p class="intro">Learning that grows with you from kindergarten to high school. Build skills, discover new interests, and celebrate every “I got it!” moment.</p>
+        <div class="actions" id="start">
+          <a class="button" href="#subjects">Explore learning <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="text-link" href="#subjects">See what you can learn<span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="trust">
+          <div class="avatars" aria-hidden="true"><span class="avatar">😊</span><span class="avatar">🧑🏽‍🚀</span><span class="avatar">👧🏻</span></div>
+          <span><strong>For K–12 learners</strong> and the grown-ups cheering them on</span>
+        </div>
+      </div>
+      <div class="art" role="img" aria-label="A playful stack of colorful Math, Science, Reading, and History books">
+        <div class="sun"></div><div class="orbit"></div>
+        <span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✳</span>
+        <span class="apple" aria-hidden="true">🍎</span>
+        <div class="book-stack" aria-hidden="true">
+          <div class="book math">MATH</div>
+          <div class="book science">SCIENCE</div>
+          <div class="book reading">READING</div>
+          <div class="book history">HISTORY</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subjects wrap" id="subjects">
+      <div class="section-heading">
+        <div><h2>Pick a subject. Find your wonder.</h2><p>There's something new to explore for every kind of curious.</p></div>
+        <a class="all-subjects" href="#units">All subjects&nbsp; →</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="#units"><span class="subject-icon math-bg" aria-hidden="true">🔢</span><span class="arrow" aria-hidden="true">↗</span><h3>Math</h3><p>Numbers can be fun.</p></a>
+        <a class="card" href="#units"><span class="subject-icon science-bg" aria-hidden="true">🧪</span><span class="arrow" aria-hidden="true">↗</span><h3>Science</h3><p>Ask a big question.</p></a>
+        <a class="card" href="#units"><span class="subject-icon reading-bg" aria-hidden="true">📚</span><span class="arrow" aria-hidden="true">↗</span><h3>Reading</h3><p>Jump into a story.</p></a>
+        <a class="card" href="#units"><span class="subject-icon history-bg" aria-hidden="true">🌍</span><span class="arrow" aria-hidden="true">↗</span><h3>History</h3><p>Travel through time.</p></a>
+        <a class="card" href="#units"><span class="subject-icon english-bg" aria-hidden="true">✍️</span><span class="arrow" aria-hidden="true">↗</span><h3>English</h3><p>Write, speak, and share ideas.</p></a>
+        <a class="card" href="#units"><span class="subject-icon wordstudy-bg" aria-hidden="true">🔤</span><span class="arrow" aria-hidden="true">↗</span><h3>Word Study</h3><p>Explore words and how they work.</p></a>
+      </div>
+    </section>
+    <section class="units wrap" id="units" aria-labelledby="units-title">
+      <div class="units-heading">
+        <div class="units-kicker">Explore the curriculum</div>
+        <h2 id="units-title">Six subjects. Five units each.</h2>
+        <p>Foundational ideas through advanced topics, designed to grow with K–12 learners.</p>
+      </div>
+      <div class="unit-groups">
+        <details class="unit-group" open>
+          <summary>Math <span class="unit-count">5 units</span></summary>
+          <ol class="unit-list">
+            <li class="unit-item"><span class="unit-number">1</span><div><h3>Numbers &amp; Operations</h3><p>Build number sense, place value, and operations from whole numbers to real numbers.</p></div></li>
+            <li class="unit-item"><span class="unit-number">2</span><div><h3>Fractions, Ratios &amp; Proportions</h3><p>Explore parts, scale, rates, and proportional relationships.</p></div></li>
+            <li class="unit-item"><span class="unit-number">3</span><div><h3>Algebra &amp; Functions</h3><p>Find patterns, work with expressions, and model relationships.</p></div></li>
+            <li class="unit-item"><span class="unit-number">4</span><div><h3>Geometry &amp; Measurement</h3><p>Investigate shapes, space, units, and measurement.</p></div></li>
+            <li class="unit-item"><span class="unit-number">5</span><div><h3>Data &amp; Probability</h3><p>Read data, describe variation, and reason about chance.</p></div></li>
+          </ol>
+        </details>
+        <details class="unit-group">
+          <summary>Science <span class="unit-count">5 units</span></summary>
+          <ol class="unit-list">
+            <li class="unit-item"><span class="unit-number">1</span><div><h3>Scientific Thinking &amp; Lab Skills</h3><p>Ask testable questions, observe carefully, and interpret evidence.</p></div></li>
+            <li class="unit-item"><span class="unit-number">2</span><div><h3>Life Science &amp; Ecosystems</h3><p>Study living things, how they change, and how ecosystems connect.</p></div></li>
+            <li class="unit-item"><span class="unit-number">3</span><div><h3>Matter &amp; Chemistry</h3><p>Explore materials, their properties, and how they interact.</p></div></li>
+            <li class="unit-item"><span class="unit-number">4</span><div><h3>Motion, Forces &amp; Energy</h3><p>Discover how forces affect motion and how energy moves.</p></div></li>
+            <li class="unit-item"><span class="unit-number">5</span><div><h3>Earth &amp; Space Science</h3><p>Explore Earth's systems, weather, the solar system, and the universe.</p></div></li>
+          </ol>
+        </details>
+        <details class="unit-group">
+          <summary>Reading <span class="unit-count">5 units</span></summary>
+          <ol class="unit-list">
+            <li class="unit-item"><span class="unit-number">1</span><div><h3>Reading Foundations &amp; Fluency</h3><p>Build decoding, expression, and smooth reading at every level.</p></div></li>
+            <li class="unit-item"><span class="unit-number">2</span><div><h3>Comprehension &amp; Text Evidence</h3><p>Understand ideas, make inferences, and support thinking with evidence.</p></div></li>
+            <li class="unit-item"><span class="unit-number">3</span><div><h3>Literature &amp; Story Elements</h3><p>Explore characters, setting, theme, genre, and point of view.</p></div></li>
+            <li class="unit-item"><span class="unit-number">4</span><div><h3>Informational Text &amp; Research</h3><p>Find key ideas, compare sources, and gather useful evidence.</p></div></li>
+            <li class="unit-item"><span class="unit-number">5</span><div><h3>Critical Reading &amp; Discussion</h3><p>Compare perspectives and explain ideas clearly with others.</p></div></li>
+          </ol>
+        </details>
+        <details class="unit-group">
+          <summary>History <span class="unit-count">5 units</span></summary>
+          <ol class="unit-list">
+            <li class="unit-item"><span class="unit-number">1</span><div><h3>Time, Sources &amp; Historical Thinking</h3><p>Use timelines and sources to ask questions about the past.</p></div></li>
+            <li class="unit-item"><span class="unit-number">2</span><div><h3>Geography &amp; Places</h3><p>See how location, environment, and movement shape communities.</p></div></li>
+            <li class="unit-item"><span class="unit-number">3</span><div><h3>Communities &amp; Cultures</h3><p>Learn how people live, work, exchange ideas, and build traditions.</p></div></li>
+            <li class="unit-item"><span class="unit-number">4</span><div><h3>Civics &amp; Government</h3><p>Explore rights, responsibilities, institutions, and civic life.</p></div></li>
+            <li class="unit-item"><span class="unit-number">5</span><div><h3>U.S. &amp; World History</h3><p>Connect important events, people, and movements across time.</p></div></li>
+          </ol>
+        </details>
+        <details class="unit-group">
+          <summary>English <span class="unit-count">5 units</span></summary>
+          <ol class="unit-list">
+            <li class="unit-item"><span class="unit-number">1</span><div><h3>Grammar &amp; Sentences</h3><p>Build clear sentences with grammar, punctuation, and usage.</p></div></li>
+            <li class="unit-item"><span class="unit-number">2</span><div><h3>The Writing Process</h3><p>Plan, draft, revise, edit, and publish writing for different purposes.</p></div></li>
+            <li class="unit-item"><span class="unit-number">3</span><div><h3>Stories &amp; Creative Writing</h3><p>Develop characters, settings, and original ideas into engaging writing.</p></div></li>
+            <li class="unit-item"><span class="unit-number">4</span><div><h3>Informative &amp; Argument Writing</h3><p>Explain a topic or support a position with organized evidence.</p></div></li>
+            <li class="unit-item"><span class="unit-number">5</span><div><h3>Speaking &amp; Listening</h3><p>Share ideas, listen actively, and present to different audiences.</p></div></li>
+          </ol>
+        </details>
+        <details class="unit-group">
+          <summary>Word Study <span class="unit-count">5 units</span></summary>
+          <ol class="unit-list">
+            <li class="unit-item"><span class="unit-number">1</span><div><h3>Phonics &amp; Sound Patterns</h3><p>Connect letters and sounds to read and spell words.</p></div></li>
+            <li class="unit-item"><span class="unit-number">2</span><div><h3>Spelling &amp; Word Patterns</h3><p>Notice spelling rules and patterns across familiar and new words.</p></div></li>
+            <li class="unit-item"><span class="unit-number">3</span><div><h3>Vocabulary &amp; Word Meaning</h3><p>Use context and reference tools to understand and learn new words.</p></div></li>
+            <li class="unit-item"><span class="unit-number">4</span><div><h3>Roots, Prefixes &amp; Suffixes</h3><p>Break words into meaningful parts to unlock unfamiliar vocabulary.</p></div></li>
+            <li class="unit-item"><span class="unit-number">5</span><div><h3>Word Relationships &amp; Usage</h3><p>Explore synonyms, antonyms, multiple meanings, and precise word choice.</p></div></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+    <section class="quests wrap" aria-labelledby="quests-title">
+      <div class="quest-panel">
+        <div class="quest-top">
+          <div>
+            <div class="quest-kicker">✦ WonderWise Learning quests</div>
+            <h2 id="quests-title">Challenges that grow with you.</h2>
+            <p>Choose your grade band for a just-right learning adventure.</p>
+          </div>
+          <div class="quest-controls">
+            <label class="grade-label" for="grade-band">Your grade band
+              <select class="grade-select" id="grade-band">
+                <option value="k-2">Kindergarten–Grade 2</option>
+                <option value="3-5">Grades 3–5</option>
+                <option value="6-8" selected>Grades 6–8</option>
+                <option value="9-12">Grades 9–12</option>
+              </select>
+            </label>
+            <div class="quest-progress">
+              <strong id="quest-count" aria-live="polite">0 of 3 quests complete · 0 stars earned</strong>
+              <div class="progress-track" role="progressbar" aria-label="Quest progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+                <div class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="quest-cards">
+          <article class="quest-card">
+            <div class="quest-meta"><span class="quest-subject"></span><span class="quest-points"></span></div>
+            <h3></h3>
+            <p></p>
+            <button class="quest-button" type="button" aria-pressed="false">Mark complete</button>
+          </article>
+          <article class="quest-card">
+            <div class="quest-meta"><span class="quest-subject"></span><span class="quest-points"></span></div>
+            <h3></h3>
+            <p></p>
+            <button class="quest-button" type="button" aria-pressed="false">Mark complete</button>
+          </article>
+          <article class="quest-card">
+            <div class="quest-meta"><span class="quest-subject"></span><span class="quest-points"></span></div>
+            <h3></h3>
+            <p></p>
+            <button class="quest-button" type="button" aria-pressed="false">Mark complete</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="pricing wrap" id="pricing" aria-labelledby="pricing-title">
+      <div class="pricing-card">
+        <div class="pricing-kicker">Try WonderWise Learning free for 7 days</div>
+        <h2 id="pricing-title">A full week to find your wonder.</h2>
+        <p class="pricing-intro">Explore learning adventures for every K–12 grade band. No charge during your free trial.</p>
+        <div class="price">$10.99 <small>/ user / month</small></div>
+        <p class="billing-note">After your 7-day free trial.</p>
+        <ul class="pricing-features">
+          <li>Six subjects &amp; 30 curriculum units</li>
+          <li>Quests tailored by grade band</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a class="button pricing-button" href="#start">Start your 7-day free trial</a>
+        <p class="trial-terms">After 7 days, your subscription renews at $10.99 per user each month until canceled. Cancel before the trial ends to avoid a charge.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 WonderWise Learning</span><span>Learn something new every day ✦</span></div></footer>
+  <script>
+    const gradeBand = document.querySelector("#grade-band");
+    const questCards = [...document.querySelectorAll(".quest-card")];
+    const questButtons = questCards.map(card => card.querySelector(".quest-button"));
+    const questCounter = document.querySelector("#quest-count");
+    const progressBar = document.querySelector('[role="progressbar"]');
+    const progressFill = document.querySelector(".progress-fill");
+    const questSets = {
+      "k-2": [
+        { subject: "Math · 5 min", title: "Count & compare", description: "Count 10 small objects. Can you find a group with more?", stars: 10 },
+        { subject: "Science · 5 min", title: "Sink or float?", description: "With an adult, predict which safe household items will float.", stars: 10 },
+        { subject: "Reading · 5 min", title: "Rhyme time", description: "Find three words that rhyme with a word from your favorite story.", stars: 10 }
+      ],
+      "3-5": [
+        { subject: "Math · 10 min", title: "Fraction finder", description: "Draw two different ways to show one half of the same shape.", stars: 15 },
+        { subject: "Science · 10 min", title: "Shadow tracker", description: "Notice a shadow's length in the morning and later. What changed?", stars: 15 },
+        { subject: "Reading · 10 min", title: "Fact finder", description: "Read a nonfiction page and write down its main idea and one detail.", stars: 15 }
+      ],
+      "6-8": [
+        { subject: "Math · 15 min", title: "Best value", description: "Compare two package prices using unit rates. Which is the better deal?", stars: 20 },
+        { subject: "Science · 15 min", title: "Fair-test designer", description: "Plan a paper-airplane test: choose one variable to change and what to measure.", stars: 20 },
+        { subject: "Reading · 15 min", title: "Evidence detective", description: "Find a claim in an article. What evidence does the author use to support it?", stars: 20 }
+      ],
+      "9-12": [
+        { subject: "Math · 20 min", title: "Model a pattern", description: "Choose a real-world pattern and sketch a function that could model it.", stars: 25 },
+        { subject: "Science · 20 min", title: "Study the data", description: "Draft a small investigation: question, variables, controls, and a testable hypothesis.", stars: 25 },
+        { subject: "Reading · 20 min", title: "Analyze the argument", description: "Identify an author's claim, strongest evidence, and one possible limitation.", stars: 25 }
+      ]
+    };
+    const completedByBand = Object.fromEntries(Object.keys(questSets).map(band => [band, new Set()]));
+
+    function updateQuestProgress() {
+      const completed = completedByBand[gradeBand.value];
+      const stars = [...completed].reduce((total, index) => total + Number(questSets[gradeBand.value][index].stars), 0);
+      questCounter.textContent = `${completed.size} of ${questButtons.length} quests complete · ${stars} stars earned`;
+      progressBar.setAttribute("aria-valuenow", String(completed.size));
+      progressFill.style.width = `${completed.size / questButtons.length * 100}%`;
+    }
+
+    function renderQuests() {
+      const quests = questSets[gradeBand.value];
+      questCards.forEach((card, index) => {
+        const quest = quests[index];
+        const completed = completedByBand[gradeBand.value].has(index);
+        card.querySelector(".quest-subject").textContent = quest.subject;
+        card.querySelector(".quest-points").textContent = `+${quest.stars} stars`;
+        card.querySelector("h3").textContent = quest.title;
+        card.querySelector("p").textContent = quest.description;
+        const button = card.querySelector(".quest-button");
+        button.dataset.points = String(quest.stars);
+        button.setAttribute("aria-pressed", String(completed));
+        button.textContent = completed ? "Completed ✓" : "Mark complete";
+      });
+      updateQuestProgress();
+    }
+
+    questButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        const completed = completedByBand[gradeBand.value];
+        if (completed.has(index)) {
+          completed.delete(index);
+        } else {
+          completed.add(index);
+        }
+        renderQuests();
+      });
+    });
+    gradeBand.addEventListener("change", renderQuests);
+    renderQuests();
+  </script>
+</body>
+</html>
