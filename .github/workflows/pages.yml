@@ -1,4 +1,4 @@
-name: Deploy Skillspire site
+name: Deploy Skillsprout site
 
 on:
   push:
